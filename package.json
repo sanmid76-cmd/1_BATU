@@ -1,0 +1,21 @@
+{
+    "private": true,
+    "scripts": {
+        "dev": "vite build --watch",
+        "build": "vite build",
+        "development": "vite build",
+        "watch": "vite build --watch",
+        "prod": "vite build",
+        "production": "vite build"
+    },
+    "devDependencies": {
+        "axios": "^0.21",
+        "laravel-mix": "^6.0.6",
+        "lodash": "^4.17.19",
+        "postcss": "^8.1.14"
+    },
+    "dependencies": {
+        "@tailwindcss/vite": "^4.3.5",
+        "tailwindcss": "^4.3.5"
+    }
+}

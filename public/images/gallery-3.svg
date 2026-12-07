@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#991B1B"/>
+  <circle cx="690" cy="95" r="140" fill="#FFCC00" fill-opacity="0.16"/>
+  <circle cx="110" cy="420" r="160" fill="#FFFFFF" fill-opacity="0.08"/>
+  <path d="M0 390L180 280L360 350L560 220L800 340V480H0V390Z" fill="#000000" fill-opacity="0.22"/>
+  <rect x="48" y="54" width="230" height="38" rx="19" fill="#FFCC00"/>
+  <text x="163" y="79" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#1A1A1A">INVESTMENT SUMMIT</text>
+  <rect x="48" y="340" width="704" height="92" rx="14" fill="#FFFFFF" fill-opacity="0.12"/>
+  <text x="72" y="382" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#FFFFFF">Forum Bisnis &amp; Agro-Wisata</text>
+  <text x="72" y="412" font-family="system-ui, sans-serif" font-weight="500" font-size="15" fill="#E2E8F0">Kamar Dagang dan Industri Kota Batu &#8226; Dokumentasi Resmi</text>
+</svg>

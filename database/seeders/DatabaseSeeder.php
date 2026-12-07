@@ -1,0 +1,532 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\AuditLog;
+use App\Models\Feedback;
+use App\Models\FinancialCategory;
+use App\Models\FinancialReport;
+use App\Models\FinancialTransaction;
+use App\Models\Gallery;
+use App\Models\News;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run()
+    {
+        // 1. Users (3 Tingkatan Pengelola KADIN Kota Batu)
+        $ketua = User::create([
+            'name' => 'Endro Wahyu Wijoyono',
+            'email' => 'ketua@kadinbatu.or.id',
+            'password' => Hash::make('password123'),
+            'role' => User::ROLE_SUPER_ADMIN,
+            'jabatan' => 'Ketua KADIN Kota Batu',
+            'phone' => '0812-3456-7001',
+            'is_active' => true,
+        ]);
+
+        $adminKeuangan = User::create([
+            'name' => 'Dra. Ratna Kusuma Wardani, Ak.',
+            'email' => 'keuangan.admin@kadinbatu.or.id',
+            'password' => Hash::make('password123'),
+            'role' => User::ROLE_ADMIN,
+            'jabatan' => 'Kepala Bidang Keuangan & Perbendaharaan',
+            'phone' => '0812-3456-7002',
+            'is_active' => true,
+        ]);
+
+        $anggotaKeuangan = User::create([
+            'name' => 'Bagus Prasetyo, S.Ak.',
+            'email' => 'staf.keuangan@kadinbatu.or.id',
+            'password' => Hash::make('password123'),
+            'role' => User::ROLE_MEMBER,
+            'jabatan' => 'Anggota Staf Pelaporan Keuangan',
+            'phone' => '0812-3456-7003',
+            'is_active' => true,
+        ]);
+
+        // 2. Financial Categories
+        $catIuran = FinancialCategory::create([
+            'code' => 'INC-01',
+            'name' => 'Iuran & Registrasi Anggota KADIN',
+            'type' => 'income',
+            'color_hex' => '#047857',
+            'description' => 'Iuran wajib tahunan anggota KTA KADIN Kota Batu serta registrasi badan usaha baru.',
+        ]);
+        $catHibah = FinancialCategory::create([
+            'code' => 'INC-02',
+            'name' => 'Kemitraan & Sinergi Pemkot Batu',
+            'type' => 'income',
+            'color_hex' => '#0EA5E9',
+            'description' => 'Dukungan program strategis sinergi pembangunan ekonomi bersama Pemerintah Kota Batu.',
+        ]);
+        $catSponsor = FinancialCategory::create([
+            'code' => 'INC-03',
+            'name' => 'Sponsorship Expo & Forum Bisnis',
+            'type' => 'income',
+            'color_hex' => '#F59E0B',
+            'description' => 'Kontribusi sponsor perbankan dan BUMN/BUMD dalam agenda promosi dagang Kota Batu.',
+        ]);
+        $catSertifikasi = FinancialCategory::create([
+            'code' => 'INC-04',
+            'name' => 'Layanan Administrasi & SBU/KTA',
+            'type' => 'income',
+            'color_hex' => '#10B981',
+            'description' => 'Penerimaan resmi layanan administrasi rekomendasi dan verifikasi dokumen usaha.',
+        ]);
+
+        $catUmkm = FinancialCategory::create([
+            'code' => 'EXP-01',
+            'name' => 'Pemberdayaan UMKM & Ekraf Batu',
+            'type' => 'expense',
+            'color_hex' => '#D40511',
+            'description' => 'Pelatihan ekspor, digitalisasi UMKM wisata, agribisnis apel, dan pameran produk lokal.',
+        ]);
+        $catOperasional = FinancialCategory::create([
+            'code' => 'EXP-02',
+            'name' => 'Operasional Sekretariat & Tata Usaha',
+            'type' => 'expense',
+            'color_hex' => '#EA580C',
+            'description' => 'Pemeliharaan Graha KADIN Kota Batu, utilitas, ATK, dan honorarium staf sekretariat.',
+        ]);
+        $catRapat = FinancialCategory::create([
+            'code' => 'EXP-03',
+            'name' => 'Rapat Kerja & Forum Investasi',
+            'type' => 'expense',
+            'color_hex' => '#7C3AED',
+            'description' => 'Penyelenggaraan Rakerkab, Musyawarah Kota, dan temu investor pariwisata Kota Batu.',
+        ]);
+        $catAudit = FinancialCategory::create([
+            'code' => 'EXP-04',
+            'name' => 'Audit Independen & Publikasi Transparansi',
+            'type' => 'expense',
+            'color_hex' => '#1D4ED8',
+            'description' => 'Biaya pemeriksaan akuntan publik dan sistem informasi pelaporan terbuka.',
+        ]);
+
+        // 3. Helper to seed report + transactions
+        $reportsData = [
+            [
+                'report_code' => 'LKP-KB-2025-Q3',
+                'title' => 'Laporan Keuangan Triwulan III Tahun 2025 KADIN Kota Batu',
+                'period_type' => 'triwulan',
+                'fiscal_year' => 2025,
+                'period_label' => 'Triwulan III 2025 (Jul - Sep)',
+                'start_date' => '2025-07-01',
+                'end_date' => '2025-09-30',
+                'opening_balance' => 145000000,
+                'summary' => 'Realisasi anggaran Triwulan III 2025 difokuskan pada Batu Tourism & Agribusiness Expo serta pendampingan sertifikasi halal bagi 85 pelaku UMKM Kota Batu.',
+                'status' => FinancialReport::STATUS_PUBLISHED,
+                'created_by' => $anggotaKeuangan->id,
+                'verified_by' => $adminKeuangan->id,
+                'verified_at' => Carbon::parse('2025-10-08 10:15:00'),
+                'approved_by' => $ketua->id,
+                'approved_at' => Carbon::parse('2025-10-10 14:30:00'),
+                'published_at' => Carbon::parse('2025-10-10 15:00:00'),
+                'transactions' => [
+                    [$catIuran, 'TRX-25Q3-01', '2025-07-12', 'income', 'Iuran KTA Anggota Periode Juli 2025 (42 Perusahaan)', 63000000, 'Anggota KADIN Kota Batu', 'KWT-2025-0701'],
+                    [$catSponsor, 'TRX-25Q3-02', '2025-08-05', 'income', 'Sponsorship Bank Jatim & BPR Batu untuk Expo UMKM', 95000000, 'PT Bank Pembangunan Daerah Jatim', 'SPK-2025-0802'],
+                    [$catSertifikasi, 'TRX-25Q3-03', '2025-09-14', 'income', 'Layanan Verifikasi & Rekomendasi Dokumen Usaha Q3', 28500000, 'Layanan Sekretariat KADIN', 'INV-2025-0911'],
+                    [$catUmkm, 'TRX-25Q3-04', '2025-08-19', 'expense', 'Penyelenggaraan Batu Agribusiness & UMKM Expo 2025', 74500000, 'EO Shining Batu Kreasi', 'BKK-2025-0819'],
+                    [$catOperasional, 'TRX-25Q3-05', '2025-09-02', 'expense', 'Operasional Sekretariat & Utilitas Graha KADIN Q3', 31200000, 'Sekretariat KADIN Kota Batu', 'BKK-2025-0902'],
+                    [$catRapat, 'TRX-25Q3-06', '2025-09-22', 'expense', 'Forum Kemitraan Investasi Pariwisata Berkelanjutan', 24800000, 'Hotel Purnama Batu', 'BKK-2025-0922'],
+                ],
+            ],
+            [
+                'report_code' => 'LKP-KB-2025-Q4',
+                'title' => 'Laporan Keuangan Triwulan IV & Tutup Buku 2025 KADIN Kota Batu',
+                'period_type' => 'triwulan',
+                'fiscal_year' => 2025,
+                'period_label' => 'Triwulan IV 2025 (Okt - Des)',
+                'start_date' => '2025-10-01',
+                'end_date' => '2025-12-31',
+                'opening_balance' => 201000000,
+                'summary' => 'Laporan penutup tahun anggaran 2025 mencakup audit eksternal independen dengan opini Wajar Tanpa Pengecualian serta penyaluran dana pendampingan ekspor hortikultura.',
+                'status' => FinancialReport::STATUS_PUBLISHED,
+                'created_by' => $anggotaKeuangan->id,
+                'verified_by' => $adminKeuangan->id,
+                'verified_at' => Carbon::parse('2026-01-09 09:20:00'),
+                'approved_by' => $ketua->id,
+                'approved_at' => Carbon::parse('2026-01-12 11:00:00'),
+                'published_at' => Carbon::parse('2026-01-12 13:00:00'),
+                'transactions' => [
+                    [$catIuran, 'TRX-25Q4-01', '2025-10-18', 'income', 'Perpanjangan KTA & Anggota Baru Kuartal IV', 54000000, 'Anggota KADIN Kota Batu', 'KWT-2025-1018'],
+                    [$catHibah, 'TRX-25Q4-02', '2025-11-06', 'income', 'Dana Sinergi Program Penguatan Ekonomi Daerah Pemkot Batu', 120000000, 'Pemerintah Kota Batu (Diskoperindag)', 'SP2D-2025-441'],
+                    [$catSertifikasi, 'TRX-25Q4-03', '2025-12-10', 'income', 'Penerimaan Layanan Administrasi SBU Konstruksi', 34500000, 'Asosiasi Kontraktor Batu', 'INV-2025-1210'],
+                    [$catUmkm, 'TRX-25Q4-04', '2025-11-18', 'expense', 'Workshop Ekspor Produk Olahan Apel & Kripik Buah Batu', 68000000, 'Balai Pelatihan Ekspor Jatim', 'BKK-2025-1118'],
+                    [$catOperasional, 'TRX-25Q4-05', '2025-12-05', 'expense', 'Operasional & Pemeliharaan Sistem Informasi Q4', 36500000, 'Sekretariat KADIN Kota Batu', 'BKK-2025-1205'],
+                    [$catAudit, 'TRX-25Q4-06', '2025-12-23', 'expense', 'Jasa Audit Keuangan Tahunan oleh KAP Independen', 32000000, 'KAP Hendrawan & Rekan', 'BKK-2025-1223'],
+                ],
+            ],
+            [
+                'report_code' => 'LKP-KB-2026-Q1',
+                'title' => 'Laporan Keuangan Triwulan I Tahun 2026 KADIN Kota Batu',
+                'period_type' => 'triwulan',
+                'fiscal_year' => 2026,
+                'period_label' => 'Triwulan I 2026 (Jan - Mar)',
+                'start_date' => '2026-01-01',
+                'end_date' => '2026-03-31',
+                'opening_balance' => 273000000,
+                'summary' => 'Realisasi awal tahun 2026 berjalan efisien dengan serapan 89% untuk program digitalisasi kasir UMKM dan Rakerkab KADIN Kota Batu bersama Pemkot Batu.',
+                'status' => FinancialReport::STATUS_PUBLISHED,
+                'created_by' => $anggotaKeuangan->id,
+                'verified_by' => $adminKeuangan->id,
+                'verified_at' => Carbon::parse('2026-04-06 10:00:00'),
+                'approved_by' => $ketua->id,
+                'approved_at' => Carbon::parse('2026-04-08 16:15:00'),
+                'published_at' => Carbon::parse('2026-04-08 16:30:00'),
+                'transactions' => [
+                    [$catIuran, 'TRX-26Q1-01', '2026-01-21', 'income', 'Iuran Tahunan Anggota KADIN Gelombang I 2026', 88500000, '76 Badan Usaha Anggota', 'KWT-2026-0121'],
+                    [$catHibah, 'TRX-26Q1-02', '2026-02-14', 'income', 'Dukungan Kemitraan Inkubasi Startup Wisata Kota Batu', 110000000, 'Pemerintah Kota Batu', 'SP2D-2026-098'],
+                    [$catSponsor, 'TRX-26Q1-03', '2026-03-04', 'income', 'Sponsor Utama Rapat Kerja Kabupaten/Kota (Rakerkab) 2026', 65000000, 'Konsorsium Perhotelan & Perbankan Batu', 'SPK-2026-0304'],
+                    [$catUmkm, 'TRX-26Q1-04', '2026-02-25', 'expense', 'Program Go-Digital & QRIS untuk 150 Pelaku UMKM Batu', 79000000, 'Tim Akselerasi Digital KADIN', 'BKK-2026-0225'],
+                    [$catRapat, 'TRX-26Q1-05', '2026-03-11', 'expense', 'Penyelenggaraan Rakerkab KADIN Kota Batu 2026', 48500000, 'Singhasari Resort Batu', 'BKK-2026-0311'],
+                    [$catOperasional, 'TRX-26Q1-06', '2026-03-28', 'expense', 'Gaji Staf Sekretariat, Listrik, & Pemeliharaan Gedung Q1', 38200000, 'Sekretariat KADIN Kota Batu', 'BKK-2026-0328'],
+                ],
+            ],
+            [
+                'report_code' => 'LKP-KB-2026-Q2',
+                'title' => 'Laporan Keuangan Triwulan II Tahun 2026 KADIN Kota Batu',
+                'period_type' => 'triwulan',
+                'fiscal_year' => 2026,
+                'period_label' => 'Triwulan II 2026 (Apr - Jun)',
+                'start_date' => '2026-04-01',
+                'end_date' => '2026-06-30',
+                'opening_balance' => 370800000,
+                'summary' => 'Triwulan II mencatat peningkatan pendapatan dari layanan sertifikasi dan kontribusi forum bisnis agro-wisata, dengan alokasi terbesar pada pemberdayaan UMKM dan transparansi publik.',
+                'status' => FinancialReport::STATUS_PUBLISHED,
+                'created_by' => $anggotaKeuangan->id,
+                'verified_by' => $adminKeuangan->id,
+                'verified_at' => Carbon::parse('2026-07-05 11:10:00'),
+                'approved_by' => $ketua->id,
+                'approved_at' => Carbon::parse('2026-07-07 09:45:00'),
+                'published_at' => Carbon::parse('2026-07-07 10:00:00'),
+                'transactions' => [
+                    [$catIuran, 'TRX-26Q2-01', '2026-04-16', 'income', 'Iuran Tahunan Anggota KADIN Gelombang II 2026', 74000000, '62 Badan Usaha Anggota', 'KWT-2026-0416'],
+                    [$catSertifikasi, 'TRX-26Q2-02', '2026-05-12', 'income', 'Penerimaan Layanan SBU, KTA, dan Rekomendasi Dagang', 46500000, 'Pelaku Usaha Jasa Konstruksi & Niaga', 'INV-2026-0512'],
+                    [$catSponsor, 'TRX-26Q2-03', '2026-06-08', 'income', 'Sponsorship Shining Batu Investment Summit 2026', 105000000, 'Mitra BUMN & Swasta Nasional', 'SPK-2026-0608'],
+                    [$catUmkm, 'TRX-26Q2-04', '2026-05-20', 'expense', 'Bantuan Kemasan & Branding Produk Sentra Oleh-Oleh Batu', 82000000, 'Koperasi Ekraf Kota Batu', 'BKK-2026-0520'],
+                    [$catRapat, 'TRX-26Q2-05', '2026-06-14', 'expense', 'Shining Batu Investment Summit & Business Matching 2026', 59000000, 'Golden Tulip Holland Resort Batu', 'BKK-2026-0614'],
+                    [$catOperasional, 'TRX-26Q2-06', '2026-06-27', 'expense', 'Operasional Sekretariat & Pembaruan Portal Transparansi', 34500000, 'Sekretariat KADIN Kota Batu', 'BKK-2026-0627'],
+                    [$catAudit, 'TRX-26Q2-07', '2026-06-29', 'expense', 'Review Kepatuhan Akuntansi Tengah Tahun 2026', 18000000, 'KAP Hendrawan & Rekan', 'BKK-2026-0629'],
+                ],
+            ],
+            [
+                'report_code' => 'LKP-KB-2026-Q3',
+                'title' => 'Laporan Keuangan Triwulan III Tahun 2026 KADIN Kota Batu',
+                'period_type' => 'triwulan',
+                'fiscal_year' => 2026,
+                'period_label' => 'Triwulan III 2026 (Jul - Sep)',
+                'start_date' => '2026-07-01',
+                'end_date' => '2026-09-30',
+                'opening_balance' => 402800000,
+                'summary' => 'Laporan Triwulan III 2026 telah diverifikasi Kepala Bidang Keuangan dan siap mendapatkan persetujuan final Ketua KADIN Kota Batu untuk dipublikasikan.',
+                'status' => FinancialReport::STATUS_VERIFIED_ADMIN,
+                'created_by' => $anggotaKeuangan->id,
+                'verified_by' => $adminKeuangan->id,
+                'verified_at' => Carbon::parse('2026-10-06 14:20:00'),
+                'approved_by' => null,
+                'approved_at' => null,
+                'published_at' => null,
+                'transactions' => [
+                    [$catIuran, 'TRX-26Q3-01', '2026-07-18', 'income', 'Iuran Anggota & Registrasi Baru Triwulan III', 69000000, '58 Perusahaan Anggota', 'KWT-2026-0718'],
+                    [$catHibah, 'TRX-26Q3-02', '2026-08-11', 'income', 'Sinergi Program Revitalisasi Pasar Wisata & Agro Batu', 95000000, 'Pemerintah Kota Batu', 'SP2D-2026-312'],
+                    [$catUmkm, 'TRX-26Q3-03', '2026-08-27', 'expense', 'Festival Kopi & Hortikultura UMKM Kota Batu 2026', 64000000, 'Paguyuban Petani & UMKM Batu', 'BKK-2026-0827'],
+                    [$catOperasional, 'TRX-26Q3-04', '2026-09-25', 'expense', 'Biaya Operasional Sekretariat Triwulan III 2026', 33000000, 'Sekretariat KADIN Kota Batu', 'BKK-2026-0925'],
+                ],
+            ],
+            [
+                'report_code' => 'LKP-KB-2026-10',
+                'title' => 'Laporan Keuangan Bulanan Oktober 2026 KADIN Kota Batu',
+                'period_type' => 'bulanan',
+                'fiscal_year' => 2026,
+                'period_label' => 'Oktober 2026',
+                'start_date' => '2026-10-01',
+                'end_date' => '2026-10-31',
+                'opening_balance' => 469800000,
+                'summary' => 'Rekapitulasi transaksi bulan Oktober 2026 yang diajukan oleh Anggota Keuangan untuk proses verifikasi Kepala Keuangan.',
+                'status' => FinancialReport::STATUS_PENDING_ADMIN,
+                'created_by' => $anggotaKeuangan->id,
+                'verified_by' => null,
+                'verified_at' => null,
+                'approved_by' => null,
+                'approved_at' => null,
+                'published_at' => null,
+                'transactions' => [
+                    [$catSertifikasi, 'TRX-2610-01', '2026-10-14', 'income', 'Penerimaan Administrasi Rekomendasi Usaha Oktober', 24500000, 'Anggota KADIN Batu', 'INV-2026-1014'],
+                    [$catOperasional, 'TRX-2610-02', '2026-10-28', 'expense', 'Operasional Sekretariat Bulan Oktober 2026', 12800000, 'Sekretariat KADIN Kota Batu', 'BKK-2026-1028'],
+                ],
+            ],
+            [
+                'report_code' => 'LKP-KB-2026-11',
+                'title' => 'Draft Laporan Keuangan November 2026 KADIN Kota Batu',
+                'period_type' => 'bulanan',
+                'fiscal_year' => 2026,
+                'period_label' => 'November 2026',
+                'start_date' => '2026-11-01',
+                'end_date' => '2026-11-30',
+                'opening_balance' => 481500000,
+                'summary' => 'Penyusunan awal pencatatan keuangan bulan November 2026 oleh staf keuangan (status draft).',
+                'status' => FinancialReport::STATUS_DRAFT,
+                'created_by' => $anggotaKeuangan->id,
+                'verified_by' => null,
+                'verified_at' => null,
+                'approved_by' => null,
+                'approved_at' => null,
+                'published_at' => null,
+                'transactions' => [
+                    [$catIuran, 'TRX-2611-01', '2026-11-09', 'income', 'Iuran Anggota Susulan November 2026', 18000000, '14 Badan Usaha Baru', 'KWT-2026-1109'],
+                    [$catUmkm, 'TRX-2611-02', '2026-11-18', 'expense', 'Uang Muka Pelatihan Pengemasan Ekspor UMKM', 11500000, 'Lembaga Pelatihan Ekraf', 'BKK-2026-1118'],
+                ],
+            ],
+        ];
+
+        $createdReports = [];
+        foreach ($reportsData as $item) {
+            $transactions = $item['transactions'];
+            unset($item['transactions']);
+
+            $report = FinancialReport::create($item);
+
+            foreach ($transactions as $tx) {
+                FinancialTransaction::create([
+                    'financial_report_id' => $report->id,
+                    'category_id' => $tx[0]->id,
+                    'transaction_code' => $tx[1],
+                    'transaction_date' => $tx[2],
+                    'type' => $tx[3],
+                    'description' => $tx[4],
+                    'amount' => $tx[5],
+                    'source_or_recipient' => $tx[6],
+                    'evidence_number' => $tx[7],
+                    'created_by' => $anggotaKeuangan->id,
+                ]);
+            }
+
+            $report->recalculateTotals();
+            $createdReports[$report->report_code] = $report;
+        }
+
+        // 4. News (Liputan Media Positif KADIN Kota Batu & Kabar Transparansi Keuangan)
+        $newsList = [
+            [
+                'title' => 'Sinergi KADIN Malang Raya & Kota Batu Bersama Bank Indonesia di SEKARTAJI 2026 Dorong UMKM Naik Kelas',
+                'slug' => 'sinergi-kadin-kota-batu-bank-indonesia-sekartaji-2026',
+                'category' => 'UMKM & Investasi',
+                'excerpt' => 'KADIN se-Malang Raya termasuk KADIN Kota Batu menandatangani Perjanjian Kerja Sama (MoU) dengan KPwBI Malang pada forum SEKARTAJI 2026 untuk pelatihan, sertifikasi SDM, dan perluasan pasar ekspor UMKM.',
+                'content' => "Dalam rangkaian forum strategis tahunan SEKARTAJI 2026 (Sinergi Menuju Ekonomi yang Kreatif, Tangguh, Teruji dan Terdigitalisasi) yang digelar Kantor Perwakilan Bank Indonesia (KPwBI) Malang pada 1 Desember 2026, KADIN se-Malang Raya—termasuk KADIN Kota Batu—resmi menandatangani Perjanjian Kerja Sama (PKS) bersama KPwBI Malang.\n\nKolaborasi strategis ini berfokus pada peningkatan kapasitas dan sertifikasi sumber daya manusia (SDM) pelaku UMKM, penciptaan wirausaha baru, serta penguatan kemitraan dunia usaha agar produk unggulan Kota Batu dan Malang Raya mampu menembus rantai pasok nasional hingga pasar global.\n\nProgram ini sejalan dengan komitmen transparansi dan akuntabilitas anggaran KADIN Kota Batu dalam menyalurkan dukungan pembinaan sektor riil.",
+                'image_path' => 'images/news-2.svg',
+                'is_published' => true,
+                'published_at' => Carbon::parse('2026-12-01 15:00:00'),
+                'author_id' => $ketua->id,
+                'source_name' => 'Antara News & Disway.id',
+                'source_url' => 'https://www.antaranews.com',
+            ],
+            [
+                'title' => 'KADIN Kota Batu Siapkan Rumah Kurasi UMKM dan Rumah Vokasi Sektor Pariwisata & Perhotelan',
+                'slug' => 'kadin-kota-batu-siapkan-rumah-kurasi-dan-rumah-vokasi',
+                'category' => 'Kegiatan KADIN',
+                'excerpt' => 'Di bawah kepemimpinan Ketua Endro Wahyu Wijoyono periode 2024–2029, KADIN Kota Batu menyiapkan Rumah Kurasi untuk standarisasi mutu UMKM dan Rumah Vokasi bagi SDM pariwisata.',
+                'content' => "Kamar Dagang dan Industri (KADIN) Kota Batu menindaklanjuti program strategis KADIN Jawa Timur dengan menyiapkan Rumah Kurasi UMKM serta Rumah Vokasi di Kota Batu.\n\nRumah Kurasi hadir sebagai pusat pembinaan dan standarisasi mutu produk lokal—mulai dari aspek branding, kemasan (packaging), legalitas usaha, hingga kelayakan ekspor. Sementara itu, Rumah Vokasi difokuskan melatih keterampilan teknis dan soft skills tenaga kerja lokal untuk mendukung industri pariwisata dan perhotelan Kota Batu.\n\nInformasi keanggotaan dan kegiatan program KADIN Kota Batu juga terhubung langsung melalui situs resmi kadinbatukabkota.org dan Instagram @kadinbatu.",
+                'image_path' => 'images/news-1.svg',
+                'is_published' => true,
+                'published_at' => Carbon::parse('2026-10-18 10:00:00'),
+                'author_id' => $adminKeuangan->id,
+                'source_name' => 'Tugumalang.id & JatimTIMES',
+                'source_url' => 'https://tugumalang.id',
+            ],
+            [
+                'title' => 'Integrasi Pertanian Lokal & Olahan UMKM Kota Batu ke Jaringan Perhotelan serta Destinasi Wisata',
+                'slug' => 'integrasi-pertanian-dan-umkm-kota-batu-ke-perhotelan',
+                'category' => 'UMKM & Investasi',
+                'excerpt' => 'KADIN Kota Batu menjembatani hasil sayur, buah, dan produk olahan UMKM lokal agar terserap optimal oleh sektor perhotelan serta destinasi wisata unggulan Kota Batu.',
+                'content' => "KADIN Kota Batu aktif memperkuat rantai pasok ekonomi daerah dengan menghubungkan petani hortikultura dan pelaku UMKM olahan pangan dengan sektor perhotelan, restoran, dan destinasi wisata di Kota Batu.\n\nSelain mendorong pengembangan produk turunan apel dan olahan agro lokal, KADIN Kota Batu juga konsisten menyuarakan kolaborasi erat antara pemerintah daerah dan pelaku usaha dalam memacu desa wisata, digitalisasi UMKM, serta investasi ramah lingkungan.\n\nDukungan pendanaan program pemberdayaan UMKM dapat dipantau secara transparan pada Dashboard Keuangan Publik.",
+                'image_path' => 'images/news-4.svg',
+                'is_published' => true,
+                'published_at' => Carbon::parse('2026-09-20 11:30:00'),
+                'author_id' => $adminKeuangan->id,
+                'source_name' => 'Suara Jatim Post & TIMES Indonesia',
+                'source_url' => 'https://timesindonesia.co.id',
+            ],
+            [
+                'title' => 'KADIN Kota Batu Luncurkan Portal Transparansi Laporan Keuangan Terpadu Bersama Pemkot Batu',
+                'slug' => 'kadin-kota-batu-luncurkan-portal-transparansi-keuangan',
+                'category' => 'Transparansi Anggaran',
+                'excerpt' => 'Sebagai wujud tata kelola organisasi yang akuntabel, KADIN Kota Batu resmi membuka akses publik terhadap laporan realisasi anggaran triwulanan yang terhubung dengan kadinbatukabkota.org.',
+                'content' => "Kamar Dagang dan Industri (KADIN) Kota Batu resmi menghadirkan sistem keterbukaan informasi keuangan yang dapat diakses langsung oleh masyarakat, pelaku usaha, dan pemangku kepentingan.\n\nMelalui portal ini, setiap laporan keuangan melewati tiga lapis kendali mutu internal: penyusunan oleh Anggota Bidang Keuangan, verifikasi teknis oleh Kepala Bidang Keuangan, hingga pengesahan dan publikasi oleh Ketua KADIN Kota Batu.\n\nPortal transparansi keuangan ini melengkapi ekosistem informasi resmi KADIN Batu Kota pada kadinbatukabkota.org menuju tata kelola dunia usaha yang kredibel dan bersih.",
+                'image_path' => 'images/news-1.svg',
+                'is_published' => true,
+                'published_at' => Carbon::parse('2026-07-10 09:00:00'),
+                'author_id' => $adminKeuangan->id,
+                'source_name' => 'KADIN Batu Kota (kadinbatukabkota.org)',
+                'source_url' => 'https://kadinbatukabkota.org',
+            ],
+            [
+                'title' => 'Hasil Audit Independen Tahun Buku 2025 Meraih Opini Wajar Tanpa Pengecualian',
+                'slug' => 'hasil-audit-independen-2025-opini-wtp',
+                'category' => 'Transparansi Anggaran',
+                'excerpt' => 'Kantor Akuntan Publik independen menyatakan seluruh pencatatan penerimaan iuran, kemitraan, dan belanja program KADIN Kota Batu telah sesuai standar.',
+                'content' => "Audit eksternal tahun buku 2025 yang dilakukan oleh Kantor Akuntan Publik Independen menghasilkan opini Wajar Tanpa Pengecualian (WTP) atas laporan posisi keuangan dan arus kas KADIN Kota Batu.\n\nSeluruh bukti transaksi, mulai dari penerimaan iuran KTA, dana sinergi program Pemerintah Kota Batu, hingga belanja kegiatan bisnis tercatat tertib dengan nomor referensi bukti kas yang terverifikasi.\n\nDokumen ringkasan laporan tersebut kini tersedia pada arsip laporan terpublikasi dan dapat ditelusuri menggunakan kode laporan LKP-KB-2025-Q4.",
+                'image_path' => 'images/news-3.svg',
+                'is_published' => true,
+                'published_at' => Carbon::parse('2026-06-12 11:00:00'),
+                'author_id' => $ketua->id,
+                'source_name' => 'Portal Keuangan KADIN Kota Batu',
+                'source_url' => 'https://kadinbatukabkota.org',
+            ],
+            [
+                'title' => 'Jadwal Pengajuan Usulan Anggaran Program Kerja Komite Tetap Tahun 2027',
+                'slug' => 'jadwal-pengajuan-usulan-anggaran-2027',
+                'category' => 'Pengumuman',
+                'excerpt' => 'Seluruh komite tetap dan asosiasi anggota di lingkungan KADIN Kota Batu diimbau menyampaikan rencana anggaran program paling lambat Desember 2026.',
+                'content' => "Dalam rangka penyusunan Rencana Kerja dan Anggaran (RKA) KADIN Kota Batu Tahun 2027, Bidang Keuangan membuka penerimaan usulan program kerja dari seluruh komite tetap.\n\nMasyarakat dan anggota usaha juga dapat memberikan masukan prioritas pembinaan ekonomi daerah melalui kanal Feedback Publik pada website ini.",
+                'image_path' => 'images/news-4.svg',
+                'is_published' => true,
+                'published_at' => Carbon::parse('2026-11-02 08:30:00'),
+                'author_id' => $adminKeuangan->id,
+                'source_name' => 'Sekretariat KADIN Kota Batu',
+                'source_url' => 'https://kadinbatukabkota.org',
+            ],
+        ];
+
+        foreach ($newsList as $news) {
+            News::create($news);
+        }
+
+        // 5. Gallery
+        $galleries = [
+            [
+                'title' => 'Rapat Pleno Evaluasi Anggaran Triwulan II 2026',
+                'category' => 'Rapat Anggaran',
+                'description' => 'Ketua KADIN bersama Kepala dan Anggota Bidang Keuangan memaparkan capaian realisasi anggaran semester I.',
+                'image_path' => 'images/gallery-1.svg',
+                'event_date' => '2026-07-06',
+                'uploaded_by' => $adminKeuangan->id,
+            ],
+            [
+                'title' => 'Sinergi Ekonomi & Transparansi Bersama Pemerintah Kota Batu',
+                'category' => 'Kunjungan Pemkot Batu',
+                'description' => 'Koordinasi penyelarasan program penguatan UMKM agrowisata dan pelaporan dana kemitraan di Balai Kota Among Tani.',
+                'image_path' => 'images/gallery-2.svg',
+                'event_date' => '2026-05-15',
+                'uploaded_by' => $adminKeuangan->id,
+            ],
+            [
+                'title' => 'Shining Batu Investment Summit & Business Matching 2026',
+                'category' => 'Pemberdayaan UMKM',
+                'description' => 'Temu investor pariwisata berkelanjutan dan pameran produk unggulan ekonomi kreatif Kota Batu.',
+                'image_path' => 'images/gallery-3.svg',
+                'event_date' => '2026-06-14',
+                'uploaded_by' => $adminKeuangan->id,
+            ],
+            [
+                'title' => 'Penyerahan Hasil Audit Keuangan Tahun Buku 2025',
+                'category' => 'Audit & Publikasi',
+                'description' => 'Serah terima laporan audit independen yang menjadi dasar publikasi laporan keuangan terbuka KADIN Kota Batu.',
+                'image_path' => 'images/gallery-4.svg',
+                'event_date' => '2026-01-12',
+                'uploaded_by' => $ketua->id,
+            ],
+            [
+                'title' => 'Pelatihan Digitalisasi Pembukuan & QRIS Pelaku UMKM Batu',
+                'category' => 'Pemberdayaan UMKM',
+                'description' => 'Pendampingan pencatatan arus kas usaha kecil menengah di Kecamatan Bumiaji dan Junrejo.',
+                'image_path' => 'images/gallery-5.svg',
+                'event_date' => '2026-02-25',
+                'uploaded_by' => $anggotaKeuangan->id,
+            ],
+            [
+                'title' => 'Rakerkab KADIN Kota Batu 2026',
+                'category' => 'Rapat Anggaran',
+                'description' => 'Penetapan pagu anggaran tahunan dan komitmen tata kelola keuangan transparan berbasis digital.',
+                'image_path' => 'images/gallery-6.svg',
+                'event_date' => '2026-03-11',
+                'uploaded_by' => $adminKeuangan->id,
+            ],
+        ];
+
+        foreach ($galleries as $gal) {
+            Gallery::create(array_merge($gal, ['is_published' => true]));
+        }
+
+        // 6. Public Feedbacks
+        Feedback::create([
+            'ticket_code' => 'FB-KB-2026-0001',
+            'sender_name' => 'Ahmad Fauzi',
+            'sender_email' => 'fauzi.apelbatu@example.com',
+            'sender_phone' => '0813-5566-1122',
+            'organization' => 'Koperasi Tani Apel Makmur Batu',
+            'category' => 'Pertanyaan Laporan Keuangan',
+            'financial_report_id' => $createdReports['LKP-KB-2026-Q2']->id,
+            'subject' => 'Rincian Penerima Bantuan Kemasan Produk UMKM Triwulan II',
+            'message' => 'Mohon informasi bagaimana mekanisme seleksi pelaku UMKM sentra oleh-oleh yang menerima fasilitasi branding pada pos belanja BKK-2026-0520.',
+            'status' => 'dijawab',
+            'admin_reply' => 'Terima kasih atas pertanyaannya Bapak Fauzi. Seleksi dilakukan melalui kurasi terbuka bersama Diskoperindag Kota Batu dengan kriteria memiliki NIB aktif dan produk olahan lokal. Daftar penerima dan bukti penyaluran dapat ditinjau di Sekretariat Graha KADIN Kota Batu.',
+            'is_public' => true,
+            'replied_by' => $adminKeuangan->id,
+            'replied_at' => Carbon::parse('2026-07-15 10:30:00'),
+        ]);
+
+        Feedback::create([
+            'ticket_code' => 'FB-KB-2026-0002',
+            'sender_name' => 'Siti Nurhaliza, S.E.',
+            'sender_email' => 'siti.nurhaliza@akuntanpublik.id',
+            'sender_phone' => '0856-7788-9900',
+            'organization' => 'Masyarakat Pemerhati Tata Kelola Daerah',
+            'category' => 'Apresiasi & Dukungan',
+            'financial_report_id' => $createdReports['LKP-KB-2026-Q1']->id,
+            'subject' => 'Apresiasi Keterbukaan Data Arus Kas per Kategori',
+            'message' => 'Penyajian grafik perbandingan pemasukan dan pengeluaran per triwulan sangat informatif dan mudah dipahami oleh masyarakat awam maupun pelaku bisnis.',
+            'status' => 'dijawab',
+            'admin_reply' => 'Terima kasih atas dukungan dan apresiasinya. Kami berkomitmen terus meningkatkan kualitas keterbukaan data keuangan KADIN Kota Batu setiap triwulan.',
+            'is_public' => true,
+            'replied_by' => $ketua->id,
+            'replied_at' => Carbon::parse('2026-04-14 15:00:00'),
+        ]);
+
+        Feedback::create([
+            'ticket_code' => 'FB-KB-2026-0003',
+            'sender_name' => 'Budi Santoso',
+            'sender_email' => 'budi.homestay@batutourism.id',
+            'sender_phone' => '0812-9988-1144',
+            'organization' => 'Paguyuban Homestay Oro-Oro Ombo',
+            'category' => 'Saran Transparansi',
+            'financial_report_id' => null,
+            'subject' => 'Usulan Penambahan Ringkasan Anggaran Program Pelatihan Pemandu Wisata',
+            'message' => 'Untuk tahun anggaran mendatang, kami mengusulkan adanya pos khusus pelatihan hospitality dan promosi digital bagi homestay lokal.',
+            'status' => 'diproses',
+            'admin_reply' => 'Masukan telah kami catat untuk dibahas dalam Raker Penyusunan RKA 2027 bersama komite pariwisata.',
+            'is_public' => false,
+            'replied_by' => $adminKeuangan->id,
+            'replied_at' => Carbon::parse('2026-11-18 11:20:00'),
+        ]);
+
+        Feedback::create([
+            'ticket_code' => 'FB-KB-2026-0004',
+            'sender_name' => 'Rina Wijaya',
+            'sender_email' => 'rina.wijaya@ekrafbatu.org',
+            'sender_phone' => '0821-3344-5566',
+            'organization' => 'Komunitas Ekraf Kota Batu',
+            'category' => 'Pertanyaan Laporan Keuangan',
+            'financial_report_id' => $createdReports['LKP-KB-2026-Q2']->id,
+            'subject' => 'Ketersediaan Unduhan Ringkasan Laporan Triwulan II',
+            'message' => 'Apakah versi ringkasan cetak laporan keuangan Triwulan II 2026 bisa diunduh langsung untuk bahan referensi diskusi UMKM?',
+            'status' => 'baru',
+            'admin_reply' => null,
+            'is_public' => false,
+            'replied_by' => null,
+            'replied_at' => null,
+        ]);
+
+        // 7. Audit Logs
+        AuditLog::record($anggotaKeuangan->id, 'CREATE_REPORT', 'FinancialReport', $createdReports['LKP-KB-2026-Q2']->id, 'Menyusun laporan LKP-KB-2026-Q2 beserta 7 rincian transaksi.', '127.0.0.1');
+        AuditLog::record($adminKeuangan->id, 'VERIFY_REPORT', 'FinancialReport', $createdReports['LKP-KB-2026-Q2']->id, 'Memverifikasi kelengkapan bukti kas laporan LKP-KB-2026-Q2.', '127.0.0.1');
+        AuditLog::record($ketua->id, 'PUBLISH_REPORT', 'FinancialReport', $createdReports['LKP-KB-2026-Q2']->id, 'Menyetujui dan mempublikasikan laporan LKP-KB-2026-Q2 ke Dashboard Publik.', '127.0.0.1');
+        AuditLog::record($adminKeuangan->id, 'VERIFY_REPORT', 'FinancialReport', $createdReports['LKP-KB-2026-Q3']->id, 'Memverifikasi laporan LKP-KB-2026-Q3 dan meneruskan ke Ketua KADIN.', '127.0.0.1');
+        AuditLog::record($anggotaKeuangan->id, 'SUBMIT_REPORT', 'FinancialReport', $createdReports['LKP-KB-2026-10']->id, 'Mengajukan laporan bulanan LKP-KB-2026-10 untuk diperiksa Kepala Keuangan.', '127.0.0.1');
+    }
+}

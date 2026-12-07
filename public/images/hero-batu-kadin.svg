@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1440" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#064E3B"/>
+      <stop offset="55%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="mtn1" x1="0" y1="220" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#022C22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="520" fill="url(#sky)"/>
+  <circle cx="1160" cy="130" r="110" fill="#FFCC00" fill-opacity="0.18"/>
+  <circle cx="1160" cy="130" r="70" fill="#FFCC00" fill-opacity="0.28"/>
+  <!-- Mount Arjuno / Panderman Silhouette -->
+  <path d="M0 440L240 240L440 360L740 160L1020 350L1260 210L1440 340V520H0V440Z" fill="#065F46" fill-opacity="0.7"/>
+  <path d="M0 470L320 290L590 410L920 230L1210 380L1440 280V520H0V470Z" fill="url(#mtn1)"/>
+  <!-- Subtle Financial Grid Lines -->
+  <g opacity="0.12" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="100" x2="1440" y2="100"/>
+    <line x1="0" y1="200" x2="1440" y2="200"/>
+    <line x1="0" y1="300" x2="1440" y2="300"/>
+    <line x1="200" y1="0" x2="200" y2="520"/>
+    <line x1="500" y1="0" x2="500" y2="520"/>
+    <line x1="800" y1="0" x2="800" y2="520"/>
+    <line x1="1100" y1="0" x2="1100" y2="520"/>
+  </g>
+  <!-- Decorative Upward Finance Bars & Trend -->
+  <g opacity="0.22">
+    <rect x="980" y="310" width="44" height="150" rx="8" fill="#FFCC00"/>
+    <rect x="1044" y="260" width="44" height="200" rx="8" fill="#10B981"/>
+    <rect x="1108" y="210" width="44" height="250" rx="8" fill="#FFCC00"/>
+    <rect x="1172" y="160" width="44" height="300" rx="8" fill="#D40511"/>
+  </g>
+</svg>

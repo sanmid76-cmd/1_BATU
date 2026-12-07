@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56" fill="none">
+  <circle cx="28" cy="28" r="20" fill="#047857"/>
+  <path d="M28 12L31 24L43 21L33 29L40 40L28 33L16 40L23 29L13 21L25 24L28 12Z" fill="#FFCC00"/>
+  <circle cx="28" cy="28" r="5" fill="#D40511"/>
+  <text x="56" y="25" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#047857">Shining</text>
+  <text x="56" y="43" font-family="system-ui, sans-serif" font-weight="800" font-size="16" fill="#1A1A1A">Kota Batu</text>
+</svg>

@@ -210,7 +210,7 @@
             <div class="flex flex-wrap items-end justify-between gap-2 mb-6">
                 <div>
                     <span class="text-xs font-extrabold uppercase tracking-widest text-dhl-red">Rekam Jejak di Media</span>
-                    <h2 class="text-2xl font-black text-slate-900 mt-1">Berita Positif Aktivitas KADIN Kota Batu</h2>
+                    <h2 class="text-2xl font-black text-slate-900 mt-1">Berita Mengenai Aktivitas KADIN Kota Batu</h2>
                 </div>
                 <a href="{{ route('public.news') }}" class="text-sm font-bold text-dhl-red hover:underline">Lihat Semua Berita &rarr;</a>
             </div>

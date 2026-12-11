@@ -419,6 +419,48 @@ class DatabaseSeeder extends Seeder
                 'source_name' => 'JatimTIMES',
                 'source_url' => 'https://jatimtimes.com/baca/317365/20240729/231100/siapkan-rumah-kurasi-serapan-dan-daya-saing-produk-umkm-jadi-pr-kadin-kota-batu',
             ],
+            [
+                'title' => 'Punya Wali Kota dan Wakil Wali Kota Baru, Begini Harapan Ketua KADIN Kota Batu',
+                'slug' => 'harapan-ketua-kadin-kota-batu-ke-wali-kota-baru-mbatu-sae',
+                'category' => 'Kegiatan KADIN',
+                'excerpt' => 'Ketua KADIN Kota Batu Endro Wahyu Wijoyono berharap Wali Kota dan Wakil Wali Kota Batu terpilih, Nurochman dan Heli Suyanto, meningkatkan efektivitas distribusi produk lokal lewat koperasi produsen di setiap desa/kelurahan, dan menyatakan KADIN siap berkolaborasi mewujudkan visi mBatu SAE.',
+                'content' => "Ketua KADIN Kota Batu, Endro Wahyu Wijoyono, berharap Wali Kota dan Wakil Wali Kota Batu terpilih, Nurochman dan Heli Suyanto, segera meningkatkan efektivitas distribusi produk lokal. Menurutnya, KADIN Kota Batu siap berkolaborasi mewujudkan visi misi mBatu SAE.\n\nEndro menekankan pentingnya pemberdayaan UMKM melalui sistem koperasi di setiap desa/kelurahan. Koperasi produsen dinilai dapat menampung dan mengelola kearifan lokal — sayuran, keripik, hasil pertanian, kuliner khas desa, hingga kerajinan — agar lebih mudah tersalurkan ke tempat wisata, restoran, hotel, pusat oleh-oleh, supermarket, dan hypermart.\n\nIa juga berharap Kota Batu bisa menjadi pelopor konsep koperasi produsen yang kuat, dengan peningkatan komunikasi antara pemerintah daerah dan pelaku usaha.",
+                // Foto: og:image artikel SurabayaPost.id (Ketua KADIN Kota Batu Endro Wahyu Wijoyono) — terverifikasi HTTP 200.
+                'image_path' => 'https://surabayapost.id/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-22-at-17.05.25.jpeg',
+                'is_published' => true,
+                'published_at' => Carbon::parse('2025-02-22 18:37:08'),
+                'author_id' => $ketua->id,
+                'source_name' => 'SurabayaPost.id',
+                'source_url' => 'https://surabayapost.id/punya-walikota-dan-wakil-walikota-baru-begini-harapan-ketua-kadin-kota-batu',
+            ],
+            [
+                'title' => 'Mitra Strategis Pemerintah, KADIN Kota Batu Perlu Sumbangkan Gagasan Peta Jalan Pariwisata',
+                'slug' => 'kadin-kota-batu-sumbangkan-gagasan-peta-jalan-pariwisata',
+                'category' => 'Kegiatan KADIN',
+                'excerpt' => 'Usai dilantik kembali memimpin KADIN Kota Batu periode 2024–2029 oleh Ketua KADIN Jatim Adik Dwi Putranto, Endro Wahyu Wijoyono diajak mempererat sinergi dengan Pemkot Batu dan menyumbangkan gagasan peta jalan pariwisata 10–20 tahun ke depan.',
+                'content' => "KADIN Kota Batu kembali diketuai Endro Wahyu Wijoyono. Pelantikannya dipimpin langsung oleh Ketua KADIN Jawa Timur, Adik Dwi Putranto, saat Musyawarah Kota (Muskot) Dewan Pengurus KADIN Kota Batu periode 2024–2029, Senin (29/7/2024).\n\nSebagai mitra strategis pemerintah, pengurus KADIN Kota Batu diminta mempererat sinergi dengan Pemkot Batu, mengingat Kota Batu berkembang sebagai destinasi wisata dengan potensi unggulan pertanian. Adik Dwi Putranto menekankan pentingnya peta jalan 10–20 tahun agar pembangunan pariwisata tidak menggerus budaya lokal dan lingkungan, serta mengajak pengurus KADIN Kota Batu menyumbangkan gagasan kepada Pemkot Batu dalam penyusunannya.",
+                // Foto: og:image MalangVoice (penyerahan pataka oleh Ketua KADIN Jatim Adik Dwi Putranto) — terverifikasi HTTP 200.
+                'image_path' => 'https://malangvoice.com/wp-content/uploads/2024/07/IMG_20240729_181812.jpg',
+                'is_published' => true,
+                'published_at' => Carbon::parse('2024-07-29 18:48:32'),
+                'author_id' => $ketua->id,
+                'source_name' => 'MalangVoice',
+                'source_url' => 'https://malangvoice.com/mitra-strategis-pemerintah-kadin-kota-batu-perlu-sumbangkan-gagasan-peta-jalan-pariwisata',
+            ],
+            [
+                'title' => 'Endro Wahyu Wijoyono Kembali Terpilih Jadi Ketua KADIN Kota Batu Periode 2024–2029',
+                'slug' => 'endro-wahyu-kembali-terpilih-ketua-kadin-kota-batu-2024-2029-kabarbaik',
+                'category' => 'Kegiatan KADIN',
+                'excerpt' => 'Muskota KADIN Kota Batu menetapkan kembali Endro Wahyu Wijoyono sebagai Ketua KADIN Kota Batu 2024–2029, dengan komitmen memperkuat sinergi pemerintah dan pengusaha serta memperjuangkan nasib UMKM agar terwujud desa berdaya, kota berjaya.',
+                'content' => "Endro Wahyu Wijoyono terpilih kembali menjadi Ketua Kamar Dagang dan Industri Indonesia (KADIN) Kota Batu periode 2024–2029 berdasarkan Musyawarah Kota (Muskota) KADIN Kota Batu di sebuah hotel di Kota Batu, Senin (29/7/2024).\n\nEndro menyatakan Muskota KADIN 2024 menjadi momentum untuk semakin bersinergi dengan Pemerintah Kota Batu terkait permasalahan UMKM, pertanian, dan perhotelan. Ia menegaskan nasib UMKM di Kota Batu harus diperjuangkan secara serius agar terwujud desa berdaya dan kota berjaya.",
+                // Foto: og:image KabarBaik.co (Muskota KADIN Kota Batu) — terverifikasi HTTP 200.
+                'image_path' => 'https://kabarbaik.co/wp-content/uploads/2024/07/WhatsApp-Image-2024-07-29-at-14.17.45.jpeg',
+                'is_published' => true,
+                'published_at' => Carbon::parse('2024-07-29 16:24:04'),
+                'author_id' => $adminKeuangan->id,
+                'source_name' => 'KabarBaik.co',
+                'source_url' => 'https://kabarbaik.co/endro-wahyu-wijoyono-kembali-terpilih-jadi-ketua-kadin-kota-batu-periode-2024-2029',
+            ],
         ];
 
         foreach ($newsList as $news) {

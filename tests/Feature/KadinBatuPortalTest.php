@@ -33,7 +33,7 @@ class KadinBatuPortalTest extends TestCase
             ->assertSee('(0341) 593039')
             ->assertSee('kadinbatu@yahoo.com')
             ->assertSee('admin@kadinbatukabkota.org');
-        $this->get('/galeri')->assertStatus(200)->assertSee('Rapat Pleno');
+        $this->get('/galeri')->assertStatus(200)->assertSee('Certificate of Origin');
         $this->get('/feedback')->assertStatus(200)->assertSee('FB-KB-2026-0001');
     }
 

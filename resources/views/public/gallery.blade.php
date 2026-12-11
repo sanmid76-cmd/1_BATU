@@ -28,10 +28,12 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse ($galleries as $item)
-            <div onclick="openLightbox('{{ asset($item->image_path) }}', @js($item->title), @js($item->description ?? ''), @js($item->category))"
+            <div onclick="openLightbox(@js($item->imageUrl()), @js($item->title), @js($item->description ?? ''), @js($item->category), @js($item->source_url ?? ''))"
                  class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer group">
                 <div class="relative overflow-hidden">
-                    <img src="{{ asset($item->image_path) }}" alt="{{ $item->title }}" class="h-52 w-full object-cover group-hover:scale-105 transition duration-300">
+                    <img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}" loading="lazy"
+                         onerror="this.onerror=null;this.src='{{ asset('images/gallery-1.svg') }}'"
+                         class="h-52 w-full object-cover group-hover:scale-105 transition duration-300">
                     <span class="absolute top-3 left-3 bg-dhl-yellow text-dhl-dark text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
                         {{ $item->category }}
                     </span>
@@ -40,6 +42,14 @@
                     <div class="text-xs text-slate-400 font-semibold mb-1">{{ optional($item->event_date)->format('d M Y') }}</div>
                     <h3 class="font-extrabold text-slate-900 text-base mb-1.5">{{ $item->title }}</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">{{ $item->description }}</p>
+                    @if ($item->source_name)
+                        <div class="text-[11px] font-bold text-batu-green mt-3">
+                            Foto: {{ $item->source_name }}
+                            @if ($item->source_url)
+                                <a href="{{ $item->source_url }}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-slate-500 hover:text-slate-900 font-semibold">Lihat Sumber &nearr;</a>
+                            @endif
+                        </div>
+                    @endif
                 </div>
             </div>
         @empty
@@ -59,6 +69,7 @@
                 <span id="lbCat" class="text-xs font-extrabold bg-dhl-yellow text-dhl-dark px-2.5 py-0.5 rounded-full"></span>
                 <h3 id="lbTitle" class="text-lg font-extrabold text-slate-900 mt-2"></h3>
                 <p id="lbDesc" class="text-sm text-slate-600 mt-1"></p>
+                <a id="lbSource" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-bold text-dhl-red hover:underline mt-2 inline-block">Lihat Sumber Foto &nearr;</a>
             </div>
             <button type="button" onclick="closeLightbox()" class="bg-slate-200 hover:bg-dhl-red hover:text-white text-slate-700 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">Tutup</button>
         </div>
@@ -68,11 +79,16 @@
 
 @push('scripts')
 <script>
-function openLightbox(src, title, desc, cat) {
-    document.getElementById('lbImg').src = src;
+function openLightbox(src, title, desc, cat, sourceUrl = '') {
+    const img = document.getElementById('lbImg');
+    img.onerror = function () { this.onerror = null; this.src = '{{ asset('images/gallery-1.svg') }}'; };
+    img.src = src;
     document.getElementById('lbTitle').textContent = title;
     document.getElementById('lbDesc').textContent = desc;
     document.getElementById('lbCat').textContent = cat;
+    const lbSource = document.getElementById('lbSource');
+    if (sourceUrl) { lbSource.href = sourceUrl; lbSource.classList.remove('hidden'); }
+    else { lbSource.classList.add('hidden'); }
     document.getElementById('galleryLightbox').classList.remove('hidden');
 }
 function closeLightbox() {

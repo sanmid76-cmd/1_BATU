@@ -51,7 +51,9 @@
     <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
         @foreach ($galleries as $gal)
             <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
-                <img src="{{ asset($gal->image_path) }}" alt="{{ $gal->title }}" class="h-44 w-full object-cover">
+                <img src="{{ $gal->imageUrl() }}" alt="{{ $gal->title }}" loading="lazy"
+                     onerror="this.onerror=null;this.src='{{ asset('images/gallery-1.svg') }}'"
+                     class="h-44 w-full object-cover">
                 <div class="p-4 flex-1 flex flex-col">
                     <div class="flex items-center justify-between text-xs mb-1">
                         <span class="bg-dhl-yellow text-dhl-dark font-bold px-2 py-0.5 rounded">{{ $gal->category }}</span>

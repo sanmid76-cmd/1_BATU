@@ -27,7 +27,9 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @forelse ($newsItems as $item)
             <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
-                <img src="{{ asset($item->image_path ?? 'images/news-1.svg') }}" alt="{{ $item->title }}" class="h-48 w-full object-cover">
+                <img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}" loading="lazy"
+                     onerror="this.onerror=null;this.src='{{ asset('images/news-1.svg') }}'"
+                     class="h-48 w-full object-cover">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex items-center justify-between text-xs mb-2">
                         <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-0.5 rounded-full">{{ $item->category }}</span>

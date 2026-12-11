@@ -7,7 +7,9 @@
     <a href="{{ route('public.news') }}" class="text-sm font-bold text-slate-600 hover:text-dhl-red">&larr; Kembali ke Daftar Berita</a>
 
     <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mt-4">
-        <img src="{{ asset($article->image_path ?? 'images/news-1.svg') }}" alt="{{ $article->title }}" class="w-full h-64 sm:h-80 object-cover">
+        <img src="{{ $article->imageUrl() }}" alt="{{ $article->title }}"
+             onerror="this.onerror=null;this.src='{{ asset('images/news-1.svg') }}'"
+             class="w-full h-64 sm:h-80 object-cover">
         <div class="p-6 sm:p-10">
             <div class="flex flex-wrap items-center gap-3 text-xs mb-4">
                 <span class="bg-dhl-yellow text-dhl-dark font-extrabold px-3 py-1 rounded-full">{{ $article->category }}</span>
@@ -44,9 +46,14 @@
             <h2 class="text-xl font-black text-slate-900 mb-4">Berita Lainnya</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 @foreach ($relatedNews as $rel)
-                    <a href="{{ route('public.news.detail', $rel->slug) }}" class="bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md transition">
-                        <span class="text-[11px] font-bold text-dhl-red uppercase">{{ $rel->category }}</span>
-                        <h3 class="font-bold text-slate-900 text-sm mt-1 line-clamp-2">{{ $rel->title }}</h3>
+                    <a href="{{ route('public.news.detail', $rel->slug) }}" class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition">
+                        <img src="{{ $rel->imageUrl() }}" alt="{{ $rel->title }}" loading="lazy"
+                             onerror="this.onerror=null;this.src='{{ asset('images/news-1.svg') }}'"
+                             class="h-32 w-full object-cover">
+                        <div class="p-4">
+                            <span class="text-[11px] font-bold text-dhl-red uppercase">{{ $rel->category }}</span>
+                            <h3 class="font-bold text-slate-900 text-sm mt-1 line-clamp-2">{{ $rel->title }}</h3>
+                        </div>
                     </a>
                 @endforeach
             </div>

@@ -264,7 +264,9 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @foreach ($latestNews as $news)
             <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
-                <img src="{{ asset($news->image_path) }}" alt="{{ $news->title }}" class="h-44 w-full object-cover">
+                <img src="{{ $news->imageUrl() }}" alt="{{ $news->title }}" loading="lazy"
+                     onerror="this.onerror=null;this.src='{{ asset('images/news-1.svg') }}'"
+                     class="h-44 w-full object-cover">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex items-center justify-between text-xs mb-2">
                         <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-0.5 rounded-full">{{ $news->category }}</span>
@@ -298,7 +300,9 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
             @foreach ($galleryHighlights as $gal)
                 <a href="{{ route('public.gallery') }}" class="group relative rounded-xl overflow-hidden bg-slate-800 border border-slate-700">
-                    <img src="{{ asset($gal->image_path) }}" alt="{{ $gal->title }}" class="h-44 w-full object-cover group-hover:scale-105 transition duration-300">
+                    <img src="{{ $gal->imageUrl() }}" alt="{{ $gal->title }}" loading="lazy"
+                         onerror="this.onerror=null;this.src='{{ asset('images/gallery-1.svg') }}'"
+                         class="h-44 w-full object-cover group-hover:scale-105 transition duration-300">
                     <div class="p-4">
                         <span class="text-[11px] font-bold text-dhl-yellow uppercase">{{ $gal->category }}</span>
                         <h3 class="text-sm font-bold text-white mt-1 line-clamp-2">{{ $gal->title }}</h3>

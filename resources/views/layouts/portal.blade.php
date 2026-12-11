@@ -111,11 +111,11 @@
     <div class="flex-1 flex flex-col min-w-0">
         <header class="bg-white border-b border-slate-200 px-4 sm:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20">
             <div class="flex items-center gap-3">
-                <button id="sidebar-toggle-btn" type="button" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+                <button id="sidebar-toggle-btn" type="button" class="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 shrink-0" aria-label="Menu portal" aria-expanded="false" aria-controls="portal-sidebar">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <div>
-                    <h1 class="text-base sm:text-lg font-extrabold text-slate-900">@yield('page_title', 'Dashboard Pengelola')</h1>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">@yield('page_title', 'Dashboard Pengelola')</h1>
                     <p class="text-xs text-slate-500 hidden sm:block">@yield('page_subtitle', 'Sistem Pengelolaan & Verifikasi Laporan Keuangan KADIN Kota Batu')</p>
                 </div>
             </div>

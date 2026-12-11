@@ -44,7 +44,7 @@
             <h2 class="text-2xl font-black text-slate-900 mt-1">Pilar Penggerak Ekonomi KADIN Kota Batu</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm border-t-4 border-t-batu-green">
                 <div class="w-11 h-11 rounded-xl bg-emerald-50 text-batu-green flex items-center justify-center mb-4">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
@@ -214,7 +214,7 @@
                 </div>
                 <a href="{{ route('public.news') }}" class="text-sm font-bold text-dhl-red hover:underline">Lihat Semua Berita &rarr;</a>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach ($mediaHighlights as $mh)
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col">
                         <div class="flex items-center justify-between text-xs mb-2">
@@ -241,7 +241,7 @@
             <span class="text-xs font-extrabold uppercase tracking-widest text-batu-green">Struktur Pengelola Internal</span>
             <h2 class="text-2xl font-black text-slate-900 mt-1">Alur Verifikasi &amp; Otorisasi 3 Tingkatan</h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm border-t-4 border-t-batu-green">
                 <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Tingkat 1 • Member</span>
                 <h3 class="text-lg font-extrabold text-slate-900 mt-3">Anggota Keuangan</h3>

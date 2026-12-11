@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenu = document.getElementById('mobile-menu');
     if (mobileBtn && mobileMenu) {
         mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+            const isOpen = !mobileMenu.classList.toggle('hidden');
+            mobileBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
     }
 
@@ -15,8 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebarBackdrop = document.getElementById('sidebar-backdrop');
     if (sidebarBtn && sidebar) {
         const toggleSidebar = () => {
-            sidebar.classList.toggle('-translate-x-full');
-            if (sidebarBackdrop) sidebarBackdrop.classList.toggle('hidden');
+            const isOpen = sidebar.classList.toggle('-translate-x-full') === false;
+            sidebarBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (sidebarBackdrop) sidebarBackdrop.classList.toggle('hidden', !isOpen);
         };
         sidebarBtn.addEventListener('click', toggleSidebar);
         if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', toggleSidebar);

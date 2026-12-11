@@ -18,5 +18,15 @@
     }
     body {
         font-family: var(--font-sans);
+        /* Cegah scroll horizontal di layar kecil tanpa memutus sticky header */
+        overflow-x: hidden;
+        overflow-x: clip;
+    }
+    img,
+    canvas,
+    svg,
+    video,
+    iframe {
+        max-width: 100%;
     }
 }

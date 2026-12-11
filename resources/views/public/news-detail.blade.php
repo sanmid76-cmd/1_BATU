@@ -44,7 +44,7 @@
     @if ($relatedNews->isNotEmpty())
         <div class="mt-12">
             <h2 class="text-xl font-black text-slate-900 mb-4">Berita Lainnya</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 @foreach ($relatedNews as $rel)
                     <a href="{{ route('public.news.detail', $rel->slug) }}" class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition">
                         <img src="{{ $rel->imageUrl() }}" alt="{{ $rel->title }}" loading="lazy"

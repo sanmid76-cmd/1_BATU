@@ -14,8 +14,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
             <a href="{{ route('public.home') }}" class="flex items-center gap-3 group">
                 <img src="{{ asset('images/kadin-batu-logo.svg') }}" alt="Logo KADIN Kota Batu" class="h-10 w-10 rounded-lg shadow-sm group-hover:scale-105 transition">
-                <div>
-                    <div class="text-xs font-bold tracking-widest text-batu-green uppercase">Kamar Dagang &amp; Industri</div>
+                <div class="min-w-0">
+                    <div class="text-[11px] sm:text-xs font-bold tracking-widest text-batu-green uppercase">Kamar Dagang &amp; Industri</div>
                     <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
                         KADIN KOTA BATU <span class="hidden md:inline font-semibold text-slate-500 text-sm">• Transparansi Keuangan</span>
                     </div>
@@ -79,17 +79,19 @@
                         <a href="{{ route('portal.dashboard') }}"
                            class="inline-flex items-center gap-2 bg-dhl-red hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg shadow transition">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                            <span>Portal Pengelola ({{ Auth::user()->roleLabel() }})</span>
+                            <span class="hidden min-[430px]:inline">Portal Pengelola ({{ Auth::user()->roleLabel() }})</span>
+                            <span class="min-[430px]:hidden">Portal</span>
                         </a>
                     @else
                         <a href="{{ route('login') }}"
                            class="inline-flex items-center gap-2 bg-dhl-red hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg shadow transition">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                            <span>Login Pengelola KADIN</span>
+                            <span class="hidden min-[430px]:inline">Login Pengelola KADIN</span>
+                            <span class="min-[430px]:hidden">Login</span>
                         </a>
                     @endauth
 
-                    <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-md text-dhl-dark hover:bg-amber-300/60 focus:outline-none" aria-label="Menu">
+                    <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-md text-dhl-dark hover:bg-amber-300/60 focus:outline-none" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
                 </div>
@@ -97,11 +99,11 @@
 
             {{-- Mobile Menu --}}
             <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-amber-500/30 space-y-1 text-sm font-bold">
-                <a href="{{ route('public.home') }}" class="block px-3 py-2 rounded-md {{ request()->routeIs('public.home') ? 'bg-dhl-dark text-dhl-yellow' : 'text-dhl-dark hover:bg-amber-300/60' }}">Dashboard Keuangan</a>
-                <a href="{{ route('public.news') }}" class="block px-3 py-2 rounded-md {{ request()->routeIs('public.news*') ? 'bg-dhl-dark text-dhl-yellow' : 'text-dhl-dark hover:bg-amber-300/60' }}">Berita</a>
-                <a href="{{ route('public.about') }}" class="block px-3 py-2 rounded-md {{ request()->routeIs('public.about') ? 'bg-dhl-dark text-dhl-yellow' : 'text-dhl-dark hover:bg-amber-300/60' }}">Tentang KADIN</a>
-                <a href="{{ route('public.gallery') }}" class="block px-3 py-2 rounded-md {{ request()->routeIs('public.gallery') ? 'bg-dhl-dark text-dhl-yellow' : 'text-dhl-dark hover:bg-amber-300/60' }}">Galeri</a>
-                <a href="{{ route('public.feedback') }}" class="block px-3 py-2 rounded-md {{ request()->routeIs('public.feedback*') ? 'bg-dhl-dark text-dhl-yellow' : 'text-dhl-dark hover:bg-amber-300/60' }}">Feedback Publik</a>
+                <a href="{{ route('public.home') }}" class="block px-3 py-3 rounded-md {{ request()->routeIs('public.home') ? 'bg-dhl-dark text-dhl-yellow' : 'text-dhl-dark hover:bg-amber-300/60' }}">Dashboard Keuangan</a>
+                <a href="{{ route('public.news') }}" class="block px-3 py-3 rounded-md {{ request()->routeIs('public.news*') ? 'bg-dhl-dark text-dhl-yellow' : 'text-dhl-dark hover:bg-amber-300/60' }}">Berita</a>
+                <a href="{{ route('public.about') }}" class="block px-3 py-3 rounded-md {{ request()->routeIs('public.about') ? 'bg-dhl-dark text-dhl-yellow' : 'text-dhl-dark hover:bg-amber-300/60' }}">Tentang KADIN</a>
+                <a href="{{ route('public.gallery') }}" class="block px-3 py-3 rounded-md {{ request()->routeIs('public.gallery') ? 'bg-dhl-dark text-dhl-yellow' : 'text-dhl-dark hover:bg-amber-300/60' }}">Galeri</a>
+                <a href="{{ route('public.feedback') }}" class="block px-3 py-3 rounded-md {{ request()->routeIs('public.feedback*') ? 'bg-dhl-dark text-dhl-yellow' : 'text-dhl-dark hover:bg-amber-300/60' }}">Feedback Publik</a>
             </div>
         </div>
     </header>

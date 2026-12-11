@@ -24,7 +24,7 @@
         <button type="submit" class="bg-dhl-red hover:bg-red-700 text-white font-bold text-sm px-6 py-2 rounded-xl cursor-pointer">Filter</button>
     </form>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse ($newsItems as $item)
             <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
                 <img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}" loading="lazy"
@@ -59,6 +59,6 @@
         @endforelse
     </div>
 
-    <div class="mt-8">{{ $newsItems->links() }}</div>
+    <div class="mt-8 overflow-x-auto">{{ $newsItems->links() }}</div>
 </div>
 @endsection

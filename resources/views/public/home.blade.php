@@ -151,7 +151,7 @@
 
         {{-- Right Chart: Interactive Category Breakdown Donut --}}
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                     <h3 class="text-base font-extrabold text-slate-900">Komposisi per Kategori</h3>
                     <p class="text-xs text-slate-500">Distribusi sumber dana &amp; belanja</p>
@@ -261,7 +261,7 @@
         <a href="{{ route('public.news') }}" class="text-sm font-bold text-dhl-red hover:underline">Lihat Semua Berita &rarr;</a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach ($latestNews as $news)
             <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
                 <img src="{{ $news->imageUrl() }}" alt="{{ $news->title }}" loading="lazy"
@@ -400,6 +400,8 @@ function drawPeriodChart() {
 
     const count = periodData.labels.length;
     const groupW = plotW / count;
+    // Di layar sempit, tampilkan label secukupnya agar tidak tumpang tindih
+    const labelStep = Math.max(1, Math.ceil(count / Math.max(1, Math.floor(plotW / 72))));
     const barW = Math.min(26, groupW * 0.28);
     const barRegions = [];
 
@@ -425,7 +427,9 @@ function drawPeriodChart() {
         ctx.font = 'bold 11px sans-serif';
         ctx.textAlign = 'center';
         const shortLabel = periodData.codes[idx] || label;
-        ctx.fillText(shortLabel, cx, h - 18);
+        if (idx % labelStep === 0 || idx === count - 1) {
+            ctx.fillText(shortLabel, cx, h - 18);
+        }
 
         barRegions.push({
             x1: pad.left + groupW * idx,

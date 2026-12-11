@@ -7,9 +7,7 @@
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <a href="{{ route('public.home') }}#daftar-laporan" class="text-sm font-bold text-slate-600 hover:text-dhl-red">&larr; Kembali ke Dashboard Keuangan</a>
         <div class="flex items-center gap-2">
-            <button type="button" onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer">
-                Cetak / Simpan PDF
-            </button>
+            {{-- Unduhan PDF/Word hanya tersedia di Portal Pengelola (login member/admin/super_admin) --}}
             <a href="{{ route('public.feedback') }}" class="bg-dhl-yellow hover:bg-amber-300 text-dhl-dark text-xs font-extrabold px-4 py-2 rounded-lg">
                 Tanyakan Laporan Ini
             </a>

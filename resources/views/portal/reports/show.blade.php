@@ -13,7 +13,19 @@
 
 <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
     <a href="{{ route('portal.reports.index') }}" class="text-sm font-bold text-slate-600 hover:text-dhl-red">&larr; Kembali ke Daftar Laporan</a>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+        <a href="{{ route('portal.reports.download.pdf', $report) }}"
+           class="inline-flex items-center gap-1.5 bg-dhl-red hover:bg-red-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow-sm transition"
+           title="Unduh laporan dalam format PDF untuk dicetak">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Unduh PDF
+        </a>
+        <a href="{{ route('portal.reports.download.word', $report) }}"
+           class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 text-batu-green border border-batu-green font-bold text-xs px-3.5 py-2 rounded-lg shadow-sm transition"
+           title="Unduh laporan dalam format Word (.doc) untuk dicetak/diubah">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Unduh Word
+        </a>
         @if ($report->status === 'published')
             <a href="{{ route('public.report.detail', $report->report_code) }}" target="_blank"
                class="bg-emerald-100 text-emerald-900 font-bold text-xs px-3.5 py-2 rounded-lg">

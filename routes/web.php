@@ -7,6 +7,7 @@ use App\Http\Controllers\Portal\FeedbackController as PortalFeedbackController;
 use App\Http\Controllers\Portal\FinancialReportController;
 use App\Http\Controllers\Portal\GalleryController;
 use App\Http\Controllers\Portal\NewsController;
+use App\Http\Controllers\Portal\ReportExportController;
 use App\Http\Controllers\Portal\UserController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
@@ -53,6 +54,10 @@ Route::prefix('portal')
         Route::get('/laporan/buat', [FinancialReportController::class, 'create'])->name('reports.create');
         Route::post('/laporan', [FinancialReportController::class, 'store'])->name('reports.store');
         Route::get('/laporan/{report}', [FinancialReportController::class, 'show'])->name('reports.show');
+
+        // Unduh/Cetak Laporan (khusus pengelola: member, admin, super_admin)
+        Route::get('/laporan/{report}/unduh/pdf', [ReportExportController::class, 'pdf'])->name('reports.download.pdf');
+        Route::get('/laporan/{report}/unduh/word', [ReportExportController::class, 'word'])->name('reports.download.word');
         Route::get('/laporan/{report}/edit', [FinancialReportController::class, 'edit'])->name('reports.edit');
         Route::put('/laporan/{report}', [FinancialReportController::class, 'update'])->name('reports.update');
         Route::delete('/laporan/{report}', [FinancialReportController::class, 'destroy'])->name('reports.destroy');

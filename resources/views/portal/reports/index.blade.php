@@ -65,10 +65,22 @@
                             </span>
                         </td>
                         <td class="px-6 py-4 text-right whitespace-nowrap">
-                            <a href="{{ route('portal.reports.show', $rep) }}"
-                               class="inline-flex items-center bg-slate-900 hover:bg-dhl-red text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
-                                Kelola / Detail
-                            </a>
+                            <div class="inline-flex flex-wrap justify-end gap-1.5">
+                                <a href="{{ route('portal.reports.show', $rep) }}"
+                                   class="inline-flex items-center bg-slate-900 hover:bg-dhl-red text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                                    Kelola / Detail
+                                </a>
+                                <a href="{{ route('portal.reports.download.pdf', $rep) }}"
+                                   class="inline-flex items-center bg-dhl-red hover:bg-red-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition"
+                                   title="Unduh PDF untuk dicetak">
+                                    &darr; PDF
+                                </a>
+                                <a href="{{ route('portal.reports.download.word', $rep) }}"
+                                   class="inline-flex items-center bg-white hover:bg-amber-50 text-batu-green border border-batu-green text-xs font-bold px-3.5 py-2 rounded-lg transition"
+                                   title="Unduh Word (.doc) untuk dicetak/diubah">
+                                    &darr; Word
+                                </a>
+                            </div>
                         </td>
                     </tr>
                 @empty

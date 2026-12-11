@@ -141,4 +141,68 @@ class KadinBatuPortalTest extends TestCase
         // Published report now appears on Public Dashboard!
         $this->get('/')->assertStatus(200)->assertSee('LKP-KB-TEST-01');
     }
+
+    public function test_managers_can_download_report_pdf_and_word_but_guests_cannot()
+    {
+        $report = FinancialReport::where('report_code', 'LKP-KB-2026-Q2')->firstOrFail();
+        $member = User::where('role', User::ROLE_MEMBER)->firstOrFail();
+        $admin = User::where('role', User::ROLE_ADMIN)->firstOrFail();
+        $superAdmin = User::where('role', User::ROLE_SUPER_ADMIN)->firstOrFail();
+
+        // Guest cannot download
+        $this->get(route('portal.reports.download.pdf', $report))->assertRedirect('/login');
+        $this->get(route('portal.reports.download.word', $report))->assertRedirect('/login');
+
+        // Authenticated NON-manager (e.g. public account) is forbidden too
+        $outsider = User::create([
+            'name' => 'Pengguna Publik Uji',
+            'email' => 'publik.uji@example.com',
+            'password' => bcrypt('password123'),
+            'role' => 'publik',
+            'is_active' => true,
+        ]);
+        $this->actingAs($outsider)->get(route('portal.reports.download.pdf', $report))->assertForbidden();
+        $this->actingAs($outsider)->get(route('portal.reports.download.word', $report))->assertForbidden();
+        auth()->logout();
+
+        // Member (Anggota Keuangan) can download PDF
+        $pdf = $this->actingAs($member)->get(route('portal.reports.download.pdf', $report));
+        $pdf->assertOk();
+        $this->assertStringContainsString('application/pdf', $pdf->headers->get('Content-Type'));
+        $this->assertStringContainsString('Laporan-LKP-KB-2026-Q2.pdf', $pdf->headers->get('Content-Disposition'));
+        $this->assertStringStartsWith('%PDF', $pdf->getContent());
+
+        // Admin (Kepala Keuangan) can download Word
+        $word = $this->actingAs($admin)->get(route('portal.reports.download.word', $report));
+        $word->assertOk()->assertSee('LKP-KB-2026-Q2')->assertSee('RINCIAN TRANSAKSI');
+        $this->assertStringContainsString('application/msword', $word->headers->get('Content-Type'));
+        $this->assertStringContainsString('Laporan-LKP-KB-2026-Q2.doc', $word->headers->get('Content-Disposition'));
+
+        // Super Admin (Ketua KADIN) can download both too
+        $this->actingAs($superAdmin)->get(route('portal.reports.download.pdf', $report))->assertOk();
+        $this->actingAs($superAdmin)->get(route('portal.reports.download.word', $report))->assertOk();
+
+        // Every download is recorded in the audit trail
+        $this->assertEquals(2, \App\Models\AuditLog::where('action', 'DOWNLOAD_REPORT_PDF')->where('model_id', $report->id)->count());
+        $this->assertEquals(2, \App\Models\AuditLog::where('action', 'DOWNLOAD_REPORT_WORD')->where('model_id', $report->id)->count());
+    }
+
+    public function test_public_pages_offer_no_report_download()
+    {
+        // Dashboard publik & rincian laporan publik: data boleh dibaca,
+        // tetapi tidak ada tombol/tautan unduh-cetak berkas sama sekali.
+        $this->get('/')->assertOk()
+            ->assertDontSee('unduh/pdf')
+            ->assertDontSee('unduh/word')
+            ->assertDontSee('Unduh PDF')
+            ->assertDontSee('Cetak / Simpan PDF');
+
+        $this->get('/laporan/LKP-KB-2026-Q2')->assertOk()->assertSee('LKP-KB-2026-Q2')
+            ->assertDontSee('unduh/pdf')
+            ->assertDontSee('unduh/word')
+            ->assertDontSee('Unduh PDF')
+            ->assertDontSee('Unduh Word')
+            ->assertDontSee('Cetak / Simpan PDF')
+            ->assertDontSee('window.print');
+    }
 }
